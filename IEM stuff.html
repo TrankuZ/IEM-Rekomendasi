@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rekomendasi IEM: SAW dan WP</title>
+<meta name="claude:search" content="Alat rekomendasi earphone IEM. Pengguna mengatur bobot harga, bass, mid, treble, dan kenyamanan, lalu halaman menghitung peringkat dengan metode SAW dan WP dari data tabel review Kitab Audio. Tampilannya berupa panel slider dan tabel peringkat. Mirip sistem pendukung keputusan atau spreadsheet interaktif.">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--fg:#14202b;--mut:#5b6b7a;--line:#d9e0e6;--ac:#2f43c4;--ac2:#e8ebfb;--bass:#c2410c;--mid:#0f766e;--tre:#6d28d9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#17212c;--fg:#e6edf3;--mut:#9fb0bf;--line:#2a3846;--ac:#8c9bff;--ac2:#222c55;--bass:#fb923c;--mid:#2dd4bf;--tre:#a78bfa;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1720;--card:#17212c;--fg:#e6edf3;--mut:#9fb0bf;--line:#2a3846;--ac:#8c9bff;--ac2:#222c55;--bass:#fb923c;--mid:#2dd4bf;--tre:#a78bfa;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 18px;max-width:62ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.panel h2{font-size:16px;margin:0 0 4px}
+.hint{color:var(--mut);font-size:13px;margin:0 0 12px}
+.sl{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:10px;margin:8px 0}
+.sl label{font-weight:600}
+.sl small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.row label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px}
+input[type=number],select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:150px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 14px;border-radius:8px}
+button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+:root[data-theme="dark"] button[aria-pressed=true]{color:#0f1720}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button[aria-pressed=true]{color:#0f1720}}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.seg{display:flex;gap:6px}
+.stat{background:var(--ac2);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12.5px;color:var(--mut);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right}th.n{text-align:right}
+.nm{font-weight:600}
+.tier{color:var(--mut);font-size:12px}
+.rk{font-weight:700;font-size:16px;width:46px}
+.tie{display:inline-block;font-size:11px;background:var(--ac2);color:var(--ac);border-radius:6px;padding:1px 5px;margin-left:4px;font-weight:600}
+.bar{display:inline-block;height:6px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.hl{background:var(--ac2)}
+td:nth-child(n+4):nth-child(-n+6){white-space:nowrap}
+.foot{color:var(--mut);font-size:12.5px;margin-top:18px;max-width:80ch}
+.foot p{margin:0 0 6px}
+.empty{padding:24px;text-align:center;color:var(--mut)}
+@media (max-width:560px){.sl{grid-template-columns:100px 1fr 38px}h1{font-size:22px}}
+[hidden]{display:none!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:24px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ac);border:2px solid var(--card);margin-top:-7px}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ac);border:2px solid var(--card)}
+#start{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px}
+#start h1{font-size:clamp(30px,6vw,48px);max-width:16ch;margin:18px 0 12px}
+#start .sub{margin:0 auto 26px;font-size:16px}
+#eq{display:flex;align-items:flex-end;gap:5px;height:84px}
+#eq i{display:block;width:8px;border-radius:4px 4px 0 0}
+.go{font-size:17px;padding:12px 34px;border-radius:10px;background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+:root[data-theme="dark"] .go{color:#0f1720}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .go{color:#0f1720}}
+.meta{color:var(--mut);font-size:13px;margin-top:18px}
+.cta{margin:0 0 16px}
+</style>
+</head>
+<body>
+<section id="start">
+<div id="eq" aria-hidden="true"></div>
+<h1>Cari IEM yang cocok dengan seleramu</h1>
+<p class="sub">Tentukan seberapa penting harga, bass, mid, treble, dan kenyamanan. Peringkatnya dihitung dengan metode SAW dan WP.</p>
+<button class="go" id="go">Mulai</button>
+<p class="meta">111 IEM dari Kitab Audio, harga mulai Rp300.000</p>
+</section>
+<main id="app" hidden>
+<h1>Cari IEM yang cocok dengan seleramu</h1>
+<p class="sub">Atur seberapa penting harga, bass, mid, treble, dan kenyamanan. Halaman ini menghitung peringkat dengan dua metode, SAW dan WP, dari data review Kitab Audio.</p>
+
+<section class="panel" aria-labelledby="bobot">
+<h2 id="bobot">Bobot kriteria</h2>
+<p class="hint">Geser untuk menunjukkan prioritasmu. Total bobot dinormalisasi otomatis, jadi tidak perlu pas 100.</p>
+<div id="sliders"></div>
+<div class="row">
+<label>Harga minimal (Rp)<input type="number" id="pmin" value="300000" min="0" step="50000"></label>
+<label>Harga maksimal (Rp)<input type="number" id="pmax" placeholder="tanpa batas" min="0" step="50000"></label>
+<label>Jumlah tampil<select id="topn"><option>10</option><option>20</option><option>50</option><option value="9999">Semua</option></select></label>
+<div><div style="font-size:13px;color:var(--mut);margin-bottom:4px">Urutkan menurut</div>
+<div class="seg"><button id="bSAW" aria-pressed="true">SAW</button><button id="bWP" aria-pressed="false">WP</button></div></div>
+
+</div>
+</section>
+
+<div id="res" hidden>
+<div class="stat" id="stat"></div>
+<div class="wrap"><table>
+<thead><tr><th>Peringkat</th><th>IEM</th><th class="n">Harga</th><th>Bass</th><th>Mid</th><th>Treble</th><th class="n">Nyaman</th><th class="n">Skor SAW</th><th class="n">Skor WP</th></tr></thead>
+<tbody id="tb"></tbody></table></div>
+</div>
+
+<div class="foot">
+<p><b>Cara menghitung.</b> SAW: nilai tiap kriteria dinormalisasi (benefit: nilai dibagi nilai terbesar, harga: nilai terkecil dibagi harga), dikalikan bobot, lalu dijumlahkan. WP: bobot harga dipangkatkan negatif, nilai dipangkatkan bobot lalu dikalikan (vektor S), kemudian dibagi total S (vektor V).</p>
+<p><b>Sumber data.</b> Sheet IEM pada Kitab Audio buatan Fernanda Gunsan (update 19-11-2026). Mid = rata-rata Lo Mid dan Hi Mid. Nyaman = jumlah bintang Musician Monitor Fit (1-5). Skor 1-10 menilai kualitas, bukan jumlah, dan sangat subjektif menurut pembuatnya. Model tanpa harga atau tanpa bintang fit tidak diikutkan. Cek harga terbaru di toko sebelum membeli.</p>
+</div>
+</main>
+<script>
+const D=[["Xenns Mangird Tea Pro SE",7499000,10.0,8.5,9.9,8.5,5,"S"],["Hisenior Mega7",7499000,9.2,8.5,9.9,8.9,4,"S"],["Mangird Tea Pro",5800000,9.5,8.0,9.9,9.2,5,"SS"],["Melody Wings Neptune",5500000,9.7,8.8,8.4,7.8,5,"S"],["CrinEar Reference",5900000,7.8,9.9,10.0,9.7,3,"S"],["Xenns Top Pro",8190000,10.0,8.5,10.0,7.8,5,"S"],["LetShuoer EJ07M",7875000,9.0,8.0,10.0,9.5,2,"S"],["Ziigaat Arcanis",6700000,8.0,8.0,10.0,8.7,4,"S-"],["Thieaudio Hype 4",6299000,9.5,10.0,9.0,9.5,4,"A"],["CrinEar Daybreak",2700000,8.8,8.6,9.5,9.0,3,"S+"],["Juzear KOTO Nebula",2699000,9.0,8.9,9.5,7.8,3,"S-"],["Juzear 61t",3299000,9.0,8.9,9.5,8.5,3,"S"],["Ziigaat Odyssey 2",4100000,9.0,8.6,9.5,9.0,5,"A++"],["EPZ P50",3200000,8.8,8.6,9.5,8.7,4,"S-"],["Xenns Mangird Tea 2",4700000,8.0,10.0,9.5,8.5,5,"A-"],["Moondrop Blessing 3",4769000,8.0,8.5,10.0,9.0,5,"A"],["Simgot Supermix 5",3560000,7.8,8.0,7.5,8.0,3,"A-"],["Ziigaat Odyssey",3700000,7.8,8.0,9.5,8.5,5,"A-"],["Kiwi Ears Quintet",3290000,8.5,8.0,8.5,9.0,5,"A-"],["Juzear 41t",2399000,8.0,8.5,8.0,7.7,5,"A+"],["Pula Pa02",2349000,8.0,8.5,8.0,8.0,5,"A-"],["Sound Rhyme SR5",2349000,8.0,8.5,8.0,7.5,5,"A+"],["Gizaudio Chopin",3100000,8.0,8.0,8.5,7.0,1,"A"],["Tangzu Heyday",3000000,7.5,8.0,8.0,8.0,4,"A"],["CrinEar Nightfall",1800000,7.9,7.9,8.4,7.5,5,"A++"],["Tin Hifi C7",1700000,7.9,7.6,7.9,7.8,4,"A++"],["Tinhifi T6",1689000,7.9,7.6,7.9,7.8,4,"A++"],["Truthear Nova",2376500,8.4,7.9,7.4,7.9,5,"A"],["Tangzu Xuan NV",1320000,7.9,8.0,8.0,7.5,4,"A++"],["Soratune Yi01",1139000,8.2,7.5,8.0,7.0,2,"A++"],["Simgot EW300",1119000,8.0,7.5,8.0,7.4,5,"A++"],["Moondrop Lan 2",899000,7.8,7.9,7.0,7.0,3,"A"],["Kinera Sol",870000,7.8,7.0,7.0,6.9,3,"A+"],["Simgot EG280",1200000,8.0,7.5,8.0,7.0,4,"A-"],["Agasound Sublimation",1425000,7.8,7.9,7.0,6.9,3,"B-"],["Etymotic",4000000,7.5,7.5,8.0,8.0,1,"A+"],["Juzear Defiant",1639000,8.0,7.0,7.0,7.0,5,"B-"],["Inawaken Mistwood",1200000,7.0,7.9,7.8,7.6,3,"A-"],["Pula Unicrom",1281000,8.0,7.5,7.0,7.4,4,"B-"],["Simgot EM6L",1600000,8.0,7.5,7.0,7.0,4,"A-"],["Moondrop Kadenz",2900000,7.0,7.0,7.5,7.0,3,"B-"],["Tangzu Zetian Wu",1955000,7.0,7.0,7.0,7.0,4,"A"],["Shuoer s12",1785000,7.0,7.5,7.5,6.0,4,"A"],["Moondrop Aria 2",1450000,7.0,7.5,8.0,7.0,4,"B-"],["7hz Sonus",740000,7.5,7.2,8.0,8.0,2,"A+"],["Tanchjim 4u",1150000,7.0,7.5,7.6,6.8,3,"B-"],["7hz Diablo",2400000,7.0,5.5,7.6,7.8,3,"B-"],["Tin Hifi Dudu",1305000,7.0,7.5,7.6,7.8,4,"B-"],["Letshuoer S08",1699000,7.0,6.8,7.0,8.0,3,"B--"],["Artti T10 OG/Pro",1700000,6.5,7.0,7.0,6.8,1,"B-"],["Moondrop Rays",1537000,8.0,7.5,8.0,7.5,3,"A"],["Inawaken",825000,7.0,7.9,7.8,7.6,5,"B++"],["OoopusX op.22",699000,7.0,8.0,7.8,7.4,3,"B++"],["Arisyn Huo Shu",729000,6.5,8.0,7.8,7.1,4,"B+"],["Sennheiser IE200",2599000,7.0,7.0,8.0,8.0,5,"B-"],["Tin Hifi C3 mkii",649000,7.0,8.0,7.8,7.6,5,"B++"],["Truthear Pure",1381000,7.0,7.5,7.6,7.5,3,"B+"],["Canpur Deep Blue",1750000,8.0,7.5,7.0,7.0,2,"B-"],["Moondrop May",1010000,7.9,7.5,8.0,7.5,3,"A"],["Tangzu Xuan Ji",890000,7.0,7.2,7.8,7.6,4,"B-"],["Tin C2 (2025)",499000,7.0,7.8,7.5,6.9,2,"B+"],["EPZ Q1 Pro",450000,7.0,7.8,6.8,6.0,5,"C"],["Kinera Ignite X Beast",741000,7.0,6.5,7.8,7.6,3,"C-"],["CCA Rhapsody",449000,6.5,6.5,7.0,7.5,3,"B"],["EPZ Q5 Pro",699000,7.0,8.0,7.8,7.0,3,"C-"],["Letshuoer DZ4",1279000,8.0,7.5,7.0,6.8,4,"B"],["Simgot EA500LM",1150000,7.0,8.0,8.0,7.0,4,"B-"],["Simgot EA1000",3500000,8.0,7.5,7.0,7.0,2,"C-"],["Tanchjim Oxygen",3060000,7.0,7.0,7.5,7.0,3,"C-"],["Truthear Zero Red",880000,7.5,7.5,7.8,7.0,2,"B"],["Truthear Zero Blue 2",1200000,7.5,6.0,7.8,7.0,2,"C"],["Truthear Hexa",1280000,7.0,7.5,7.6,7.0,4,"B-"],["EPZ G20",789000,7.0,7.0,6.8,7.0,5,"B"],["Salnotes Zero 2",379000,6.3,7.0,6.5,7.0,3,"B-"],["Simgot EW200",605000,7.5,7.5,7.8,7.0,3,"B-"],["KZ PR2 x HBB",649000,7.0,7.5,7.8,6.8,3,"B-"],["Tin Hifi T3+",844000,7.0,7.5,6.5,7.0,4,"B"],["Sony IER-M500",1799000,7.0,5.5,5.0,6.5,5,"B-"],["Nicehck Tears",579000,7.5,7.0,7.0,6.8,2,"B++"],["Euiu - EI01",599000,7.3,7.0,6.9,6.8,3,"B"],["Tangzu  Waner 2 Red Lion",389000,7.7,7.0,6.8,7.0,3,"B+"],["Kinera Wyvern Putih/hitam",359000,7.5,7.0,6.8,7.0,5,"B+"],["Kiwi Ears Belle",490000,7.5,6.9,6.8,7.0,5,"B+"],["Cozoy D1",539000,7.4,7.0,6.6,7.0,4,"B+"],["Kefine Klean SV",1000000,7.4,7.0,7.0,5.5,4,"C-"],["Tin Hifi Huo",439000,7.4,6.0,6.6,5.5,5,"B-"],["7hz Legato",1650000,5.5,5.5,6.0,6.0,3,"C"],["Aful Performer 5",3350000,7.5,7.0,7.0,6.5,4,"C"],["Tangzu Fu Du",1338000,6.5,6.5,6.0,5.5,4,"C"],["Moondrop Lan",620000,6.5,7.0,6.5,7.0,2,"C"],["TRN Conch",579000,7.0,7.0,7.0,6.8,3,"C"],["Tanchjim One",390000,7.0,7.5,7.5,6.5,1,"B-"],["Tangzu Wan Er 2",319000,7.0,7.5,7.0,6.5,3,"B+"],["CVJ Vivian",330000,7.2,6.8,7.0,6.0,3,"B"],["Tangzu Wan Er Studio",349000,7.0,7.5,7.0,6.5,3,"B +"],["Cozoy D2",919000,6.0,6.5,6.5,5.5,4,"C-"],["Tanchjim Bunny",319000,6.5,6.5,6.5,5.5,2,"C+"],["Kinera Wyvern Blue",419000,7.5,7.0,6.5,7.0,3,"B+"],["GK Streak",391000,7.4,7.4,6.8,6.95,2,"C"],["Truthear Gate",345000,6.5,6.0,6.5,5.5,2,"C"],["Kefine Loric",450000,6.5,6.0,6.5,6.5,2,"C-"],["Sony EX15C",345000,7.0,6.0,6.5,6.0,3,"C-"],["CCA Phoenix",369000,7.0,6.5,6.5,6.0,2,"C-"],["Truthear Hola",305000,7.0,7.5,6.0,6.5,2,"C"],["Tanchjim Kara",2700000,7.5,7.5,6.0,6.0,2,"C-"],["Lafitear LF3",460000,6.5,6.0,6.0,5.0,4,"C-"],["Phi Audio 3.14",640000,6.5,6.0,5.0,5.0,4,"C-"],["Blon BL03",320000,6.0,6.0,5.5,5.5,1,"C"],["Moondrop Stellaris",1700000,6.0,4.0,4.0,5.0,4,"D"],["7hz Salnotes Dioko x Crinacle",1400000,4.0,4.0,7.0,7.0,2,"C"],["Kinera Wyvern Abyss (ungu)",349000,6.0,4.0,4.0,5.0,4,"D"]];
+const K=[["h","Harga","semakin murah semakin baik",20],["b","Bass","kualitas bass",20],["m","Mid","vokal dan instrumen",20],["t","Treble","kualitas treble",20],["f","Nyaman","fit dan kenyamanan",20]];
+const $=id=>document.getElementById(id);
+let method="SAW";
+const W={};
+K.forEach(k=>W[k[0]]=k[3]);
+$("sliders").innerHTML=K.map(k=>`<div class="sl"><label for="w_${k[0]}">${k[1]}<small>${k[2]}</small></label><input type="range" id="w_${k[0]}" min="0" max="100" value="${k[3]}"><output id="o_${k[0]}">${k[3]}</output></div>`).join("");
+K.forEach(k=>$("w_"+k[0]).addEventListener("input",e=>{W[k[0]]=+e.target.value;$("o_"+k[0]).textContent=e.target.value;run();reveal()}));
+["pmin","pmax","topn"].forEach(i=>$(i).addEventListener("input",()=>{run();reveal()}));
+
+function setM(m){method=m;$("bSAW").setAttribute("aria-pressed",m=="SAW");$("bWP").setAttribute("aria-pressed",m=="WP");run();reveal()}
+$("bSAW").onclick=()=>setM("SAW");$("bWP").onclick=()=>setM("WP");
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const f1=n=>n.toLocaleString("id-ID",{minimumFractionDigits:1,maximumFractionDigits:1});
+function rank(arr,key){const s=arr.map(a=>+a[key].toFixed(6));arr.forEach((a,i)=>{a["r"+key]=1+s.filter(v=>v>s[i]).length});const c={};arr.forEach(a=>c[a["r"+key]]=(c[a["r"+key]]||0)+1);arr.forEach(a=>a["t"+key]=c[a["r"+key]]>1);return Object.values(c).filter(v=>v>1).reduce((x,v)=>x+v,0)}
+function run(){
+ const lo=+$("pmin").value||0,hi=+$("pmax").value||Infinity;
+ let L=D.filter(d=>d[1]>=lo&&d[1]<=hi).map(d=>({n:d[0],p:d[1],b:d[2],m:(d[3]+d[4])/2,t:d[5],f:d[6],tier:d[7]}));
+ if(!L.length){$("stat").textContent="Tidak ada IEM pada rentang harga ini. Ubah harga minimal atau maksimal.";$("tb").innerHTML='<tr><td colspan="9" class="empty">Belum ada hasil.</td></tr>';return}
+ let tot=K.reduce((s,k)=>s+W[k[0]],0);const w={};K.forEach(k=>w[k[0]]=tot?W[k[0]]/tot:1/K.length);
+ const mn=Math.min(...L.map(x=>x.p)),mx={b:0,m:0,t:0,f:0};L.forEach(x=>["b","m","t","f"].forEach(c=>mx[c]=Math.max(mx[c],x[c])));
+ L.forEach(x=>{x.saw=100*(w.h*mn/x.p+w.b*x.b/mx.b+w.m*x.m/mx.m+w.t*x.t/mx.t+w.f*x.f/mx.f);x.S=Math.pow(x.p,-w.h)*Math.pow(x.b,w.b)*Math.pow(x.m,w.m)*Math.pow(x.t,w.t)*Math.pow(x.f,w.f)});
+ const sS=L.reduce((s,x)=>s+x.S,0);L.forEach(x=>x.wp=100*x.S/sS);
+ const tS=rank(L,"saw"),tW=rank(L,"wp");
+ $("stat").innerHTML=`${L.length} IEM dihitung. Nilai kembar di SAW: <b>${tS}</b> model. Nilai kembar di WP: <b>${tW}</b> model.`;
+ const R=method=="SAW"?"rsaw":"rwp",V=method=="SAW"?"saw":"wp";
+ L.sort((a,b)=>a[R]-b[R]||b[V]-a[V]);
+ const N=+$("topn").value,bar=(v,c)=>`<span class="bar" style="width:${v*5}px;background:var(${c})"></span>${f1(v)}`;
+ $("tb").innerHTML=L.slice(0,N).map(x=>`<tr><td class="rk">${x[R]}${x["t"+V]?'<span class="tie">kembar</span>':""}</td><td><div class="nm">${x.n}</div><div class="tier">Tier ${x.tier||"-"} · SAW #${x.rsaw} · WP #${x.rwp}</div></td><td class="n">${rp(x.p)}</td><td>${bar(x.b,"--bass")}</td><td>${bar(x.m,"--mid")}</td><td>${bar(x.t,"--tre")}</td><td class="n">${x.f}/5</td><td class="n${method=="SAW"?" hl":""}">${x.saw.toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td class="n${method=="WP"?" hl":""}">${x.wp.toLocaleString("id-ID",{minimumFractionDigits:3,maximumFractionDigits:3})}%</td></tr>`).join("");
+}
+function reveal(){$("res").hidden=false}
+
+$("go").onclick=()=>{$("start").hidden=true;$("app").hidden=false;reveal();window.scrollTo(0,0)};
+$("eq").innerHTML=Array.from({length:21},(_,i)=>{const h=26+54*Math.abs(Math.sin(i*.55+.6));const c=i<7?"--bass":i<14?"--mid":"--tre";return `<i style="height:${h.toFixed(0)}px;background:var(${c})"></i>`}).join("");
+run();
+</script>
+</body>
+</html>
