@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rekomendasi IEM: SAW dan WP</title>
-<meta name="claude:search" content="Alat rekomendasi earphone IEM. Pengguna mengatur bobot harga, bass, mid, treble, dan kenyamanan, lalu halaman menghitung peringkat dengan metode SAW dan WP dari data tabel review Kitab Audio. Tampilannya berupa panel slider dan tabel peringkat. Mirip sistem pendukung keputusan atau spreadsheet interaktif.">
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--fg:#14202b;--mut:#5b6b7a;--line:#d9e0e6;--ac:#2f43c4;--ac2:#e8ebfb;--bass:#c2410c;--mid:#0f766e;--tre:#6d28d9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#17212c;--fg:#e6edf3;--mut:#9fb0bf;--line:#2a3846;--ac:#8c9bff;--ac2:#222c55;--bass:#fb923c;--mid:#2dd4bf;--tre:#a78bfa;color-scheme:dark}}
@@ -60,7 +59,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 #start h1{font-size:clamp(30px,6vw,48px);max-width:16ch;margin:18px 0 12px}
 #start .sub{margin:0 auto 26px;font-size:16px}
 #eq{display:flex;align-items:flex-end;gap:5px;height:84px}
-#eq i{display:block;width:8px;border-radius:4px 4px 0 0;transform-origin:bottom;animation:wave 1.8s ease-in-out infinite}
+#eq i{display:block;width:8px;border-radius:4px 4px 0 0;transform-origin:bottom;animation:wave 0.8s ease-in-out infinite}
 @keyframes wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){#eq i{animation:none}}
 .go{font-size:17px;padding:12px 34px;border-radius:10px;background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
@@ -74,7 +73,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 #app.in{animation:fadeUp .5s ease both}
 #tb.anim tr{animation:fadeUp .45s ease both;animation-delay:calc(var(--i)*45ms + 150ms)}
 @media (prefers-reduced-motion:reduce){#start.out,#app.in,#tb.anim tr{animation:none}}
-:root{--wave-color:#e3e8ee;--wave-size:150px;--wave-speed:3.2s}
+:root{--wave-color:#e3e8ee;--wave-size:100px;--wave-speed:2.5s}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wave-color:#1a2636}}
 :root[data-theme="dark"]{--wave-color:#1a2636}
 #side{position:fixed;inset:0;pointer-events:none;z-index:0}
