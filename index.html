@@ -60,7 +60,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 #start h1{font-size:clamp(30px,6vw,48px);max-width:16ch;margin:18px 0 12px}
 #start .sub{margin:0 auto 26px;font-size:16px}
 #eq{display:flex;align-items:flex-end;gap:5px;height:84px}
-#eq i{display:block;width:8px;border-radius:4px 4px 0 0}
+#eq i{display:block;width:8px;border-radius:4px 4px 0 0;transform-origin:bottom;animation:wave 1.8s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){#eq i{animation:none}}
 .go{font-size:17px;padding:12px 34px;border-radius:10px;background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
 :root[data-theme="dark"] .go{color:#0f1720}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .go{color:#0f1720}}
@@ -72,23 +74,38 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 #app.in{animation:fadeUp .5s ease both}
 #tb.anim tr{animation:fadeUp .45s ease both;animation-delay:calc(var(--i)*45ms + 150ms)}
 @media (prefers-reduced-motion:reduce){#start.out,#app.in,#tb.anim tr{animation:none}}
+:root{--wave-color:#e3e8ee;--wave-size:150px;--wave-speed:3.2s}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wave-color:#1a2636}}
+:root[data-theme="dark"]{--wave-color:#1a2636}
+#side{position:fixed;inset:0;pointer-events:none;z-index:0}
+.sw{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-around;padding:12px 0}
+.sw.l{left:0;align-items:flex-start}
+.sw.r{right:0;align-items:flex-end}
+.sw i{display:block;height:9px;width:min(var(--wave-size),calc((100vw - 980px)/2 - 8px));background:var(--wave-color);animation:swv var(--wave-speed) ease-in-out infinite;animation-delay:calc(var(--i)*-.14s)}
+.sw.l i{border-radius:0 5px 5px 0;transform-origin:left}
+.sw.r i{border-radius:5px 0 0 5px;transform-origin:right}
+@keyframes swv{0%,100%{transform:scaleX(.12)}50%{transform:scaleX(1)}}
+main,#start{position:relative;z-index:1}
+@media (max-width:1000px){#side{display:none}}
+@media (prefers-reduced-motion:reduce){.sw i{animation:none;transform:scaleX(.5)}}
 </style>
 </head>
 <body>
+<div id="side" aria-hidden="true"><div class="sw l"></div><div class="sw r"></div></div>
 <section id="start">
 <div id="eq" aria-hidden="true"></div>
-<h1>Mencari Rekomendasi IEM</h1>
-<p class="sub">Tentukan seberapa penting harga, bass, mid, treble, dan kenyamanan.</p>
+<h1>Rekomendasi IEM Yang Cocok</h1>
+<p class="sub">Tentukan seberapa penting bass, mid, treble, dan kenyamanan anda. Peringkatnya dihitung dengan metode SAW dan WP.</p>
 <button class="go" id="go">Mulai</button>
 <p class="meta">111 IEM dari Kitab Audio, harga mulai Rp300.000</p>
 </section>
 <main id="app" hidden>
-<h1>Mencari Rekomendasi IEM</h1>
-<p class="sub">Atur seberapa penting harga, bass, mid, treble, dan kenyamanan. Halaman ini menghitung peringkat dengan dua metode, SAW dan WP, dari data review Kitab Audio.</p>
+<h1>Cari IEM yang cocok dengan seleramu</h1>
+<p class="sub">Atur seberapa penting bass, mid, treble, dan kenyamanan. Halaman ini menghitung peringkat dengan dua metode, SAW dan WP, dari data review Kitab Audio.</p>
 
 <section class="panel" aria-labelledby="bobot">
 <h2 id="bobot">Bobot kriteria</h2>
-<p class="hint">Geser untuk menunjukkan prioritasmu. Total bobot dinormalisasi otomatis, jadi tidak perlu pas 100.</p>
+<p class="hint">Geser untuk menunjukkan prioritasmu. Total bobot dinormalisasi otomatis, jadi tidak perlu pas 100. Harga diatur lewat rentang harga di bagian bawah panel ini.</p>
 <div id="sliders"></div>
 <div class="row">
 <label>Harga minimal (Rp)<input type="number" id="pmin" value="300000" min="0" step="50000"></label>
@@ -108,13 +125,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 </div>
 
 <div class="foot">
-<p><b>Cara menghitung.</b> SAW: nilai tiap kriteria dinormalisasi (benefit: nilai dibagi nilai terbesar, harga: nilai terkecil dibagi harga), dikalikan bobot, lalu dijumlahkan. WP: bobot harga dipangkatkan negatif, nilai dipangkatkan bobot lalu dikalikan (vektor S), kemudian dibagi total S (vektor V).</p>
+<p><b>Cara menghitung.</b> SAW: nilai tiap kriteria dinormalisasi (nilai dibagi nilai terbesar), dikalikan bobot, lalu dijumlahkan. WP: nilai dipangkatkan bobot lalu dikalikan (vektor S), kemudian dibagi total S (vektor V).</p>
 <p><b>Sumber data.</b> Sheet IEM pada Kitab Audio buatan Fernanda Gunsan (update 19-11-2026). Mid = rata-rata Lo Mid dan Hi Mid. Nyaman = jumlah bintang Musician Monitor Fit (1-5). Skor 1-10 menilai kualitas, bukan jumlah, dan sangat subjektif menurut pembuatnya. Model tanpa harga atau tanpa bintang fit tidak diikutkan. Cek harga terbaru di toko sebelum membeli.</p>
 </div>
 </main>
 <script>
 const D=[["Xenns Mangird Tea Pro SE",7499000,10.0,8.5,9.9,8.5,5,"S"],["Hisenior Mega7",7499000,9.2,8.5,9.9,8.9,4,"S"],["Mangird Tea Pro",5800000,9.5,8.0,9.9,9.2,5,"SS"],["Melody Wings Neptune",5500000,9.7,8.8,8.4,7.8,5,"S"],["CrinEar Reference",5900000,7.8,9.9,10.0,9.7,3,"S"],["Xenns Top Pro",8190000,10.0,8.5,10.0,7.8,5,"S"],["LetShuoer EJ07M",7875000,9.0,8.0,10.0,9.5,2,"S"],["Ziigaat Arcanis",6700000,8.0,8.0,10.0,8.7,4,"S-"],["Thieaudio Hype 4",6299000,9.5,10.0,9.0,9.5,4,"A"],["CrinEar Daybreak",2700000,8.8,8.6,9.5,9.0,3,"S+"],["Juzear KOTO Nebula",2699000,9.0,8.9,9.5,7.8,3,"S-"],["Juzear 61t",3299000,9.0,8.9,9.5,8.5,3,"S"],["Ziigaat Odyssey 2",4100000,9.0,8.6,9.5,9.0,5,"A++"],["EPZ P50",3200000,8.8,8.6,9.5,8.7,4,"S-"],["Xenns Mangird Tea 2",4700000,8.0,10.0,9.5,8.5,5,"A-"],["Moondrop Blessing 3",4769000,8.0,8.5,10.0,9.0,5,"A"],["Simgot Supermix 5",3560000,7.8,8.0,7.5,8.0,3,"A-"],["Ziigaat Odyssey",3700000,7.8,8.0,9.5,8.5,5,"A-"],["Kiwi Ears Quintet",3290000,8.5,8.0,8.5,9.0,5,"A-"],["Juzear 41t",2399000,8.0,8.5,8.0,7.7,5,"A+"],["Pula Pa02",2349000,8.0,8.5,8.0,8.0,5,"A-"],["Sound Rhyme SR5",2349000,8.0,8.5,8.0,7.5,5,"A+"],["Gizaudio Chopin",3100000,8.0,8.0,8.5,7.0,1,"A"],["Tangzu Heyday",3000000,7.5,8.0,8.0,8.0,4,"A"],["CrinEar Nightfall",1800000,7.9,7.9,8.4,7.5,5,"A++"],["Tin Hifi C7",1700000,7.9,7.6,7.9,7.8,4,"A++"],["Tinhifi T6",1689000,7.9,7.6,7.9,7.8,4,"A++"],["Truthear Nova",2376500,8.4,7.9,7.4,7.9,5,"A"],["Tangzu Xuan NV",1320000,7.9,8.0,8.0,7.5,4,"A++"],["Soratune Yi01",1139000,8.2,7.5,8.0,7.0,2,"A++"],["Simgot EW300",1119000,8.0,7.5,8.0,7.4,5,"A++"],["Moondrop Lan 2",899000,7.8,7.9,7.0,7.0,3,"A"],["Kinera Sol",870000,7.8,7.0,7.0,6.9,3,"A+"],["Simgot EG280",1200000,8.0,7.5,8.0,7.0,4,"A-"],["Agasound Sublimation",1425000,7.8,7.9,7.0,6.9,3,"B-"],["Etymotic",4000000,7.5,7.5,8.0,8.0,1,"A+"],["Juzear Defiant",1639000,8.0,7.0,7.0,7.0,5,"B-"],["Inawaken Mistwood",1200000,7.0,7.9,7.8,7.6,3,"A-"],["Pula Unicrom",1281000,8.0,7.5,7.0,7.4,4,"B-"],["Simgot EM6L",1600000,8.0,7.5,7.0,7.0,4,"A-"],["Moondrop Kadenz",2900000,7.0,7.0,7.5,7.0,3,"B-"],["Tangzu Zetian Wu",1955000,7.0,7.0,7.0,7.0,4,"A"],["Shuoer s12",1785000,7.0,7.5,7.5,6.0,4,"A"],["Moondrop Aria 2",1450000,7.0,7.5,8.0,7.0,4,"B-"],["7hz Sonus",740000,7.5,7.2,8.0,8.0,2,"A+"],["Tanchjim 4u",1150000,7.0,7.5,7.6,6.8,3,"B-"],["7hz Diablo",2400000,7.0,5.5,7.6,7.8,3,"B-"],["Tin Hifi Dudu",1305000,7.0,7.5,7.6,7.8,4,"B-"],["Letshuoer S08",1699000,7.0,6.8,7.0,8.0,3,"B--"],["Artti T10 OG/Pro",1700000,6.5,7.0,7.0,6.8,1,"B-"],["Moondrop Rays",1537000,8.0,7.5,8.0,7.5,3,"A"],["Inawaken",825000,7.0,7.9,7.8,7.6,5,"B++"],["OoopusX op.22",699000,7.0,8.0,7.8,7.4,3,"B++"],["Arisyn Huo Shu",729000,6.5,8.0,7.8,7.1,4,"B+"],["Sennheiser IE200",2599000,7.0,7.0,8.0,8.0,5,"B-"],["Tin Hifi C3 mkii",649000,7.0,8.0,7.8,7.6,5,"B++"],["Truthear Pure",1381000,7.0,7.5,7.6,7.5,3,"B+"],["Canpur Deep Blue",1750000,8.0,7.5,7.0,7.0,2,"B-"],["Moondrop May",1010000,7.9,7.5,8.0,7.5,3,"A"],["Tangzu Xuan Ji",890000,7.0,7.2,7.8,7.6,4,"B-"],["Tin C2 (2025)",499000,7.0,7.8,7.5,6.9,2,"B+"],["EPZ Q1 Pro",450000,7.0,7.8,6.8,6.0,5,"C"],["Kinera Ignite X Beast",741000,7.0,6.5,7.8,7.6,3,"C-"],["CCA Rhapsody",449000,6.5,6.5,7.0,7.5,3,"B"],["EPZ Q5 Pro",699000,7.0,8.0,7.8,7.0,3,"C-"],["Letshuoer DZ4",1279000,8.0,7.5,7.0,6.8,4,"B"],["Simgot EA500LM",1150000,7.0,8.0,8.0,7.0,4,"B-"],["Simgot EA1000",3500000,8.0,7.5,7.0,7.0,2,"C-"],["Tanchjim Oxygen",3060000,7.0,7.0,7.5,7.0,3,"C-"],["Truthear Zero Red",880000,7.5,7.5,7.8,7.0,2,"B"],["Truthear Zero Blue 2",1200000,7.5,6.0,7.8,7.0,2,"C"],["Truthear Hexa",1280000,7.0,7.5,7.6,7.0,4,"B-"],["EPZ G20",789000,7.0,7.0,6.8,7.0,5,"B"],["Salnotes Zero 2",379000,6.3,7.0,6.5,7.0,3,"B-"],["Simgot EW200",605000,7.5,7.5,7.8,7.0,3,"B-"],["KZ PR2 x HBB",649000,7.0,7.5,7.8,6.8,3,"B-"],["Tin Hifi T3+",844000,7.0,7.5,6.5,7.0,4,"B"],["Sony IER-M500",1799000,7.0,5.5,5.0,6.5,5,"B-"],["Nicehck Tears",579000,7.5,7.0,7.0,6.8,2,"B++"],["Euiu - EI01",599000,7.3,7.0,6.9,6.8,3,"B"],["Tangzu  Waner 2 Red Lion",389000,7.7,7.0,6.8,7.0,3,"B+"],["Kinera Wyvern Putih/hitam",359000,7.5,7.0,6.8,7.0,5,"B+"],["Kiwi Ears Belle",490000,7.5,6.9,6.8,7.0,5,"B+"],["Cozoy D1",539000,7.4,7.0,6.6,7.0,4,"B+"],["Kefine Klean SV",1000000,7.4,7.0,7.0,5.5,4,"C-"],["Tin Hifi Huo",439000,7.4,6.0,6.6,5.5,5,"B-"],["7hz Legato",1650000,5.5,5.5,6.0,6.0,3,"C"],["Aful Performer 5",3350000,7.5,7.0,7.0,6.5,4,"C"],["Tangzu Fu Du",1338000,6.5,6.5,6.0,5.5,4,"C"],["Moondrop Lan",620000,6.5,7.0,6.5,7.0,2,"C"],["TRN Conch",579000,7.0,7.0,7.0,6.8,3,"C"],["Tanchjim One",390000,7.0,7.5,7.5,6.5,1,"B-"],["Tangzu Wan Er 2",319000,7.0,7.5,7.0,6.5,3,"B+"],["CVJ Vivian",330000,7.2,6.8,7.0,6.0,3,"B"],["Tangzu Wan Er Studio",349000,7.0,7.5,7.0,6.5,3,"B +"],["Cozoy D2",919000,6.0,6.5,6.5,5.5,4,"C-"],["Tanchjim Bunny",319000,6.5,6.5,6.5,5.5,2,"C+"],["Kinera Wyvern Blue",419000,7.5,7.0,6.5,7.0,3,"B+"],["GK Streak",391000,7.4,7.4,6.8,6.95,2,"C"],["Truthear Gate",345000,6.5,6.0,6.5,5.5,2,"C"],["Kefine Loric",450000,6.5,6.0,6.5,6.5,2,"C-"],["Sony EX15C",345000,7.0,6.0,6.5,6.0,3,"C-"],["CCA Phoenix",369000,7.0,6.5,6.5,6.0,2,"C-"],["Truthear Hola",305000,7.0,7.5,6.0,6.5,2,"C"],["Tanchjim Kara",2700000,7.5,7.5,6.0,6.0,2,"C-"],["Lafitear LF3",460000,6.5,6.0,6.0,5.0,4,"C-"],["Phi Audio 3.14",640000,6.5,6.0,5.0,5.0,4,"C-"],["Blon BL03",320000,6.0,6.0,5.5,5.5,1,"C"],["Moondrop Stellaris",1700000,6.0,4.0,4.0,5.0,4,"D"],["7hz Salnotes Dioko x Crinacle",1400000,4.0,4.0,7.0,7.0,2,"C"],["Kinera Wyvern Abyss (ungu)",349000,6.0,4.0,4.0,5.0,4,"D"]];
-const K=[["h","Harga","semakin murah semakin baik",20],["b","Bass","kualitas bass",20],["m","Mid","vokal dan instrumen",20],["t","Treble","kualitas treble",20],["f","Nyaman","fit dan kenyamanan",20]];
+const K=[["b","Bass","kualitas bass",20],["m","Mid","vokal dan instrumen",20],["t","Treble","kualitas treble",20],["f","Nyaman","fit dan kenyamanan",20]];
 const $=id=>document.getElementById(id);
 let method="SAW";
 const W={};
@@ -132,21 +149,22 @@ function run(){
  const lo=+$("pmin").value||0,hi=+$("pmax").value||Infinity;
  let L=D.filter(d=>d[1]>=lo&&d[1]<=hi).map(d=>({n:d[0],p:d[1],b:d[2],m:(d[3]+d[4])/2,t:d[5],f:d[6],tier:d[7]}));
  if(!L.length){$("stat").textContent="Tidak ada IEM pada rentang harga ini. Ubah harga minimal atau maksimal.";$("tb").innerHTML='<tr><td colspan="9" class="empty">Belum ada hasil.</td></tr>';return}
- let tot=K.reduce((s,k)=>s+W[k[0]],0);const w={};K.forEach(k=>w[k[0]]=tot?W[k[0]]/tot:1/K.length);
- const mn=Math.min(...L.map(x=>x.p)),mx={b:0,m:0,t:0,f:0};L.forEach(x=>["b","m","t","f"].forEach(c=>mx[c]=Math.max(mx[c],x[c])));
- L.forEach(x=>{x.saw=100*(w.h*mn/x.p+w.b*x.b/mx.b+w.m*x.m/mx.m+w.t*x.t/mx.t+w.f*x.f/mx.f);x.S=Math.pow(x.p,-w.h)*Math.pow(x.b,w.b)*Math.pow(x.m,w.m)*Math.pow(x.t,w.t)*Math.pow(x.f,w.f)});
+ const cost=true;let tot=K.reduce((s,k)=>s+W[k[0]],0);const w={h:0};K.forEach(k=>w[k[0]]=tot?W[k[0]]/tot:1/K.length);
+ const mn=Math.min(...L.map(x=>x.p)),mxp=Math.max(...L.map(x=>x.p)),mx={b:0,m:0,t:0,f:0};L.forEach(x=>["b","m","t","f"].forEach(c=>mx[c]=Math.max(mx[c],x[c])));
+ L.forEach(x=>{x.saw=100*(w.h*(cost?mn/x.p:x.p/mxp)+w.b*x.b/mx.b+w.m*x.m/mx.m+w.t*x.t/mx.t+w.f*x.f/mx.f);x.S=Math.pow(x.p,cost?-w.h:w.h)*Math.pow(x.b,w.b)*Math.pow(x.m,w.m)*Math.pow(x.t,w.t)*Math.pow(x.f,w.f)});
  const sS=L.reduce((s,x)=>s+x.S,0);L.forEach(x=>x.wp=100*x.S/sS);
  const tS=rank(L,"saw"),tW=rank(L,"wp");
  $("stat").innerHTML=`${L.length} IEM dihitung. Nilai kembar di SAW: <b>${tS}</b> model. Nilai kembar di WP: <b>${tW}</b> model.`;
  const R=method=="SAW"?"rsaw":"rwp",V=method=="SAW"?"saw":"wp";
  L.sort((a,b)=>a[R]-b[R]||b[V]-a[V]);
  const N=+$("topn").value,bar=(v,c)=>`<span class="bar" style="width:${v*5}px;background:var(${c})"></span>${f1(v)}`;
- $("tb").innerHTML=L.slice(0,N).map((x,i)=>`<tr style="--i:${Math.min(i,12)}"><td class="rk">${x[R]}${x["t"+V]?'<span class="tie">kembar</span>':""}</td><td><div class="nm">${x.n}</div><div class="tier">Tier ${x.tier||"-"} · SAW #${x.rsaw} · WP #${x.rwp}</div></td><td class="n">${rp(x.p)}</td><td>${bar(x.b,"--bass")}</td><td>${bar(x.m,"--mid")}</td><td>${bar(x.t,"--tre")}</td><td class="n">${x.f}/5</td><td class="n${method=="SAW"?" hl":""}">${x.saw.toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td class="n${method=="WP"?" hl":""}">${x.wp.toLocaleString("id-ID",{minimumFractionDigits:3,maximumFractionDigits:3})}%</td></tr>`).join("");
+ $("tb").innerHTML=L.slice(0,N).map(x=>`<tr style="--i:${Math.min(x.rsaw*0+L.indexOf(x),12)}"><td class="rk">${x[R]}${x["t"+V]?'<span class="tie">kembar</span>':""}</td><td><div class="nm">${x.n}</div><div class="tier">Tier ${x.tier||"-"} · SAW #${x.rsaw} · WP #${x.rwp}</div></td><td class="n">${rp(x.p)}</td><td>${bar(x.b,"--bass")}</td><td>${bar(x.m,"--mid")}</td><td>${bar(x.t,"--tre")}</td><td class="n">${x.f}/5</td><td class="n${method=="SAW"?" hl":""}">${x.saw.toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td class="n${method=="WP"?" hl":""}">${x.wp.toLocaleString("id-ID",{minimumFractionDigits:3,maximumFractionDigits:3})}%</td></tr>`).join("");
 }
 function reveal(){$("res").hidden=false}
+document.querySelectorAll(".sw").forEach(e=>e.innerHTML=Array.from({length:34},(_,i)=>`<i style="--i:${i}"></i>`).join(""));
 
 $("go").onclick=()=>{const s=$("start");s.classList.add("out");setTimeout(()=>{s.hidden=true;$("app").hidden=false;$("app").classList.add("in");$("tb").classList.add("anim");reveal();window.scrollTo(0,0);setTimeout(()=>$("tb").classList.remove("anim"),1500)},350)};
-$("eq").innerHTML=Array.from({length:21},(_,i)=>{const h=26+54*Math.abs(Math.sin(i*.55+.6));const c=i<7?"--bass":i<14?"--mid":"--tre";return `<i style="height:${h.toFixed(0)}px;background:var(${c})"></i>`}).join("");
+$("eq").innerHTML=Array.from({length:21},(_,i)=>{const h=26+54*Math.abs(Math.sin(i*.55+.6));const c=i<7?"--bass":i<14?"--mid":"--tre";return `<i style="height:${h.toFixed(0)}px;background:var(${c});animation-delay:${(-i*0.1).toFixed(2)}s"></i>`}).join("");
 run();
 </script>
 </body>
